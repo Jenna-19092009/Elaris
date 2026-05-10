@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elaris ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #05050f;
+      --surface: #0d0d1e;
+      --accent: #c8a8f9;
+      --accent2: #7eb8f7;
+      --gold: #f0d080;
+      --text: #e8e4f0;
+      --muted: #6e6a82;
+      --border: rgba(200,168,249,0.15);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Josefin Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--dur) ease-in-out infinite alternate;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: var(--op); transform: scale(1.2); }
+    }
+
+    .nebula {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .nebula-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(120,60,200,0.18) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+    .nebula-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(60,120,220,0.15) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      animation: drift 25s ease-in-out infinite alternate-reverse;
+    }
+    .nebula-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(200,160,80,0.1) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: drift 30s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0% { transform: translate(0,0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    header { text-align: center; }
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      animation: fadeDown 1s ease both;
+    }
+    .sparkle {
+      display: inline-block;
+      animation: spin 4s linear infinite;
+      -webkit-text-fill-color: var(--gold);
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.2); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 12px;
+      animation: fadeDown 1s 0.2s ease both;
+    }
+
+    .themes-section {
+      width: 100%;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .themes-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .themes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .theme-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s;
+      user-select: none;
+    }
+    .theme-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(200,168,249,0.08);
+    }
+    .theme-chip.active {
+      border-color: var(--accent);
+      background: rgba(200,168,249,0.15);
+      color: var(--text);
+    }
+    .theme-chip.all-chip.active {
+      border-color: var(--gold);
+      background: rgba(240,208,128,0.12);
+      color: var(--gold);
+    }
+
+    .card {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(13,13,30,0.95) 0%, rgba(20,10,40,0.9) 100%);
+      backdrop-filter: blur(20px);
+      padding: 40px 36px;
+      text-align: center;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(200,168,249,0.3), transparent 40%, rgba(126,184,247,0.2));
+      pointer-events: none;
+      z-index: 0;
+    }
+    .card-inner { position: relative; z-index: 1; }
+
+    .empty-state { opacity: 0.5; }
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .empty-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .fact-display { display: none; }
+    .fact-theme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(200,168,249,0.1);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .fact-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--text);
+      max-width: 560px;
+    }
+    .fact-text strong { color: var(--gold); font-weight: 400; }
+
+    .loading-state { display: none; }
+    .loader {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin-loader 0.8s linear infinite;
+      margin-bottom: 16px;
+    }
+    @keyframes spin-loader { to { transform: rotate(360deg); } }
+    .loading-text {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .elaris-btn {
+      position: relative;
+      padding: 18px 48px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6a3fb5, #2d6bb8);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: white;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: all 0.3s;
+      box-shadow: 0 0 40px rgba(106,63,181,0.4), 0 4px 20px rgba(0,0,0,0.4);
+      animation: fadeUp 1s 0.5s ease both;
+      overflow: hidden;
+    }
+    .elaris-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .elaris-btn:hover::before { opacity: 1; }
+    .elaris-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 60px rgba(106,63,181,0.6), 0 8px 30px rgba(0,0,0,0.4);
+    }
+    .elaris-btn:active { transform: scale(0.98); }
+    .elaris-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      animation: burst var(--dur) ease-out forwards;
+    }
+    @keyframes burst {
+      0% { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealFact {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .history-section {
+      width: 100%;
+      animation: fadeUp 1s 0.6s ease both;
+    }
+    .history-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .history-list::-webkit-scrollbar { width: 3px; }
+    .history-list::-webkit-scrollbar-track { background: transparent; }
+    .history-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .history-item {
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: left;
+      line-height: 1.5;
+      transition: all 0.2s;
+    }
+    .history-item:hover { border-color: rgba(200,168,249,0.3); color: var(--text); }
+    .history-item-theme {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="nebula nebula-1"></div>
+<div class="nebula nebula-2"></div>
+<div class="nebula nebula-3"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <header>
+    <div class="title">Elaris <span class="sparkle">✨</span></div>
+    <div class="subtitle">Ton rituel de culture générale</div>
+  </header>
+
+  <div class="themes-section">
+    <div class="themes-label">Choisir un thème</div>
+    <div class="themes-grid" id="themesGrid"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-inner" id="cardContent">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🌌</div>
+        <div class="empty-text">Appuie sur le bouton pour découvrir ton fait du jour…</div>
+      </div>
+      <div class="loading-state" id="loadingState">
+        <div class="loader"></div>
+        <div class="loading-text">Elaris cherche dans l'univers…</div>
+      </div>
+      <div class="fact-display" id="factDisplay">
+        <div class="fact-theme-badge" id="factThemeBadge"></div>
+        <div class="fact-text" id="factText"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="elaris-btn" id="elarisBtn" onclick="getFact()">
+    Elaris ✨
+  </button>
+
+  <div class="history-section" id="historySection" style="display:none">
+    <div class="history-label">Faits précédents</div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<script>
+const themes = [
+  { id: 'all', label: '🎲 Aléatoire' },
+  { id: 'espace', label: '🌌 Espace & Astrophysique' },
+  { id: 'animaux', label: '🐾 Animaux' },
+  { id: 'cultures', label: '🌍 Cultures du monde' },
+  { id: 'decouvertes', label: '🔬 Découvertes scientifiques' },
+  { id: 'experiences', label: '⚗️ Expériences scientifiques' },
+  { id: 'psychologie', label: '🧠 Psychologie' },
+  { id: 'philosophie', label: '💭 Philosophie' },
+  { id: 'citation', label: '💬 Citation' },
+  { id: 'maths', label: '📐 Maths' },
+  { id: 'mythologie', label: '🏛️ Mythologie' },
+  { id: 'anime', label: '🎌 Animé & Manga' },
+  { id: 'plantes', label: '🌿 Plantes médicinales' },
+];
+
+const themePrompts = {
+  espace: "Donne-moi un fait fascinant sur l'espace, l'astrophysique, les étoiles, les trous noirs, les planètes ou l'univers.",
+  animaux: "Donne-moi un fait étonnant sur n'importe quel animal (comportement, anatomie, record, adaptation...)",
+  cultures: "Donne-moi un fait surprenant sur la culture, les traditions ou l'histoire d'un pays du monde.",
+  decouvertes: "Donne-moi un fait sur une découverte scientifique marquante ou méconnue.",
+  experiences: "Donne-moi un fait sur une expérience scientifique célèbre ou étrange.",
+  psychologie: "Donne-moi un fait fascinant sur la psychologie humaine ou le comportement.",
+  philosophie: "Partage une idée ou concept philosophique intéressant avec une brève explication.",
+  citation: "Donne-moi une citation inspirante ou profonde avec son auteur, et explique brièvement son sens.",
+  maths: "Donne-moi un fait étonnant ou une curiosité mathématique.",
+  mythologie: "Donne-moi un fait fascinant sur la mythologie (grecque, nordique, japonaise, aztèque, égyptienne ou autre).",
+  anime: "Donne-moi un fait méconnu ou anecdote sur un animé ou manga célèbre.",
+  plantes: "Donne-moi un fait sur une plante médicinale, ses propriétés ou son histoire.",
+  all: "Choisis aléatoirement parmi ces thèmes : espace/astrophysique, animaux, cultures du monde, découvertes scientifiques, expériences scientifiques, psychologie, philosophie, citation, maths, mythologie, animé/manga, plantes médicinales. Donne-moi un fait fascinant sur ce thème."
+};
+
+let selectedTheme = 'all';
+let history = [];
+let usedFacts = [];
+
+function generateStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%; left:${Math.random()*100}%;
+      --dur:${2+Math.random()*4}s;
+      --op:${0.2+Math.random()*0.7};
+      animation-delay:${Math.random()*4}s;
+    `;
+    container.appendChild(star);
+  }
+}
+
+function buildThemes() {
+  const grid = document.getElementById('themesGrid');
+  themes.forEach(t => {
+    const chip = document.createElement('div');
+    chip.className = 'theme-chip' + (t.id === 'all' ? ' all-chip active' : '');
+    chip.textContent = t.label;
+    chip.dataset.id = t.id;
+    chip.onclick = () => {
+      document.querySelectorAll('.theme-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      selectedTheme = t.id;
+    };
+    grid.appendChild(chip);
+  });
+}
+
+function burst() {
+  const container = document.getElementById('particles');
+  const colors = ['#c8a8f9','#7eb8f7','#f0d080','#ff9ef5','#9effd0'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const angle = Math.random() * 360;
+    const dist = 80 + Math.random() * 200;
+    const tx = Math.cos(angle * Math.PI/180) * dist;
+    const ty = Math.sin(angle * Math.PI/180) * dist;
+    p.style.cssText = `
+      left:50%; top:50%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --tx:${tx}px; --ty:${ty}px;
+      --dur:${0.6+Math.random()*0.6}s;
+    `;
+    container.appendChild(p);
+    setTimeout(() => p.remove(), 1200);
+  }
+}
+
+async function getFact() {
+  const btn = document.getElementById('elarisBtn');
+  btn.disabled = true;
+
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('factDisplay').style.display = 'none';
+  document.getElementById('loadingState').style.display = 'flex';
+  document.getElementById('loadingState').style.flexDirection = 'column';
+  document.getElementById('loadingState').style.alignItems = 'center';
+
+  burst();
+
+  const theme = themes.find(t => t.id === selectedTheme);
+  const prompt = themePrompts[selectedTheme];
+  const usedList = usedFacts.slice(-20).join(' | ');
+
+  try {
+    // Appel vers la fonction Netlify (et non directement l'API Anthropic)
+    const response = await fetch('/.netlify/functions/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system: `Tu es Elaris, une entité mystérieuse qui partage des faits fascinants de culture générale. 
+Réponds TOUJOURS en français.
+Donne UN seul fait, surprenant et bien expliqué, en 3-5 phrases maximum.
+Utilise des **mots en gras** pour mettre en valeur les éléments clés.
+Commence directement par le fait, sans intro type "Voici un fait".
+NE répète JAMAIS ces faits déjà donnés : ${usedList || "aucun pour l'instant"}.
+Indique le thème précis en début de réponse entre crochets, ex: [🌌 Astrophysique] ou [🐾 Pieuvre] etc.`,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.content.map(i => i.text || '').join('');
+
+    const badgeMatch = text.match(/^\[([^\]]+)\]/);
+    const badge = badgeMatch ? badgeMatch[1] : theme.label;
+    const factText = text.replace(/^\[[^\]]+\]\s*/, '').trim();
+    const rendered = factText.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('factThemeBadge').textContent = badge;
+    document.getElementById('factText').innerHTML = rendered;
+    document.getElementById('factDisplay').style.display = 'block';
+    document.getElementById('factDisplay').style.animation = 'revealFact 0.6s ease both';
+
+    usedFacts.push(factText.substring(0, 80));
+    history.unshift({ badge, text: factText });
+    renderHistory();
+
+  } catch(e) {
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('factThemeBadge').textContent = '⚠️ Erreur';
+    document.getElementById('factText').innerHTML = "Une erreur s'est produite. Vérifie ta connexion et réessaie !";
+    document.getElementById('factDisplay').style.display = 'block';
+  }
+
+  btn.disabled = false;
+}
+
+function renderHistory() {
+  if (history.length === 0) return;
+  const section = document.getElementById('historySection');
+  const list = document.getElementById('historyList');
+  section.style.display = 'block';
+  list.innerHTML = history.slice(0, 10).map(h => `
+    <div class="history-item">
+      <div class="history-item-theme">${h.badge}</div>
+      ${h.text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').substring(0, 150)}${h.text.length > 150 ? '…' : ''}
+    </div>
+  `).join('');
+}
+
+generateStars();
+buildThemes();
+</script>
+</body>
+</html>
